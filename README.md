@@ -52,14 +52,15 @@ when dependencies or code change:
     "flipper": {
       "type": "stdio",
       "command": "uv",
-      "args": ["run", "--no-sync", "flipper-mcp"]
+      "args": ["--directory", "${CLAUDE_PROJECT_DIR:-.}", "run", "--no-sync", "flipper-mcp"]
     }
   }
 }
 ```
 
-Run the client from this checkout. For a desktop client launched elsewhere,
-use the absolute path to `.venv/bin/flipper-mcp` as its stdio command.
+Clients that don't set `CLAUDE_PROJECT_DIR` must run from this checkout. For a
+desktop client launched elsewhere, use the absolute path to `.venv/bin/flipper-mcp`
+as its stdio command.
 Only one process should own the Flipper's serial port. Close qFlipper or
 Flipper Lab before connecting. For a standalone hardware check, with the MCP
 server disconnected:

@@ -26,7 +26,7 @@
   ],
   "security_notes": "Rolling code. BiSecur is AES-128 based and considered strong; older HSM2/HSM4 variants use proprietary rolling code with known weaknesses.",
   "references": [
-    "https://en.wikipedia.org/wiki/H%C3%B6rmann_Group"
+    "https://en.wikipedia.org/wiki/H%C3%B6rmann"
   ],
   "packs": ["garage", "access-control"]
 }

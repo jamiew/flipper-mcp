@@ -29,8 +29,8 @@
   ],
   "security_notes": "Fixed-code. A captured transmission replays indefinitely. Do not rely on for anything security-sensitive.",
   "references": [
-    "https://en.wikipedia.org/wiki/Princeton_Technology",
-    "https://docs.flipper.net/sub-ghz/protocols"
+    "https://github.com/flipperdevices/flipperzero-firmware/blob/dev/lib/subghz/protocols/princeton.c",
+    "https://docs.flipper.net/zero/sub-ghz/supported-vendors"
   ],
   "packs": ["garage", "access-control"]
 }
