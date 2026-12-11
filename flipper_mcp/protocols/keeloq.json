@@ -30,7 +30,7 @@
   "security_notes": "Rolling code. Legacy manufacturer keys have been leaked. Specific implementations vary in robustness; some vulnerable to capture-and-replay or sample attacks.",
   "references": [
     "https://en.wikipedia.org/wiki/KeeLoq",
-    "https://docs.flipper.net/sub-ghz/protocols/keeloq"
+    "https://github.com/flipperdevices/flipperzero-firmware/blob/dev/lib/subghz/protocols/keeloq.c"
   ],
   "packs": ["garage", "access-control"]
 }

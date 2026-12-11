@@ -26,7 +26,7 @@
   "security_notes": "FLO variants are fixed-code and trivially replayable. FLOR-S is rolling-code with known weaknesses in older firmware.",
   "references": [
     "https://www.niceforyou.com/",
-    "https://docs.flipper.net/sub-ghz/protocols"
+    "https://docs.flipper.net/zero/sub-ghz/supported-vendors"
   ],
   "packs": ["garage", "access-control"]
 }

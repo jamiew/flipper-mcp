@@ -8,7 +8,8 @@ Setup and commands live in [README.md](../README.md). Current work is in
 
 - Use official `mcp.server.MCPServer` from `mcp>=2.3,<3`, not standalone FastMCP.
 - `uv sync --locked` installs the tracked lockfile, including the dev group. `.mcp.json`
-  launches `uv run --no-sync flipper-mcp`; restart after code/dependency changes.
+  launches `uv --directory ${CLAUDE_PROJECT_DIR:-.} run --no-sync flipper-mcp`; restart
+  after code/dependency changes.
 - Connection is lazy. A fresh stdio client can enumerate 64 tools and the
   `rf_triage` prompt without opening USB.
 - SDK v2 executes sync tools on worker threads. Serialize complete device tool
