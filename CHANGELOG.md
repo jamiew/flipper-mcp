@@ -14,7 +14,9 @@
   firmwares publish only that one event, and the GUI drops a short or long
   press with no press before it, so menus did not move. Short and long
   presses are now sent as press, short/long, release, like a real button.
-  Checked on Unleashed unlshd-097e.
+  Checked on Unleashed unlshd-097e. Momentum's `input send` already adds the
+  press and release, so on Momentum (detected once from `device_info`) the
+  bare event is sent, and apps don't see each press twice.
 
 ## 2026-11-27 — 0.7.3
 

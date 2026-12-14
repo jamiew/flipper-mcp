@@ -15,13 +15,23 @@ from flipper_mcp import ui
 
 
 class FakeBridge:
-    """Records every ``send`` call instead of opening a serial port."""
+    """Records every ``send`` call instead of opening a serial port.
 
-    def __init__(self, reply: str = "") -> None:
+    ``device_info`` is answered separately and counted in ``info_calls`` so the
+    other tests can assert on input traffic alone."""
+
+    def __init__(
+        self, reply: str = "", device_info: str = "firmware_origin_fork: Official"
+    ) -> None:
         self.calls: list[str] = []
+        self.info_calls = 0
         self._reply = reply
+        self._device_info = device_info
 
     def send(self, cmd: str, timeout: float = 10.0, quiet_ms: int = 300) -> str:
+        if cmd == "device_info":
+            self.info_calls += 1
+            return self._device_info
         self.calls.append(cmd)
         return self._reply
 
@@ -49,6 +59,48 @@ def test_press_key_long():
     b = FakeBridge()
     ui.press_key(b, "down", press_type="long")
     assert b.calls == ["input send down press", "input send down long", "input send down release"]
+
+
+@pytest.mark.parametrize(
+    "info",
+    [
+        "firmware_origin_fork: Momentum",
+        "origin: momentum",
+        "firmware_version: mntm-012",
+    ],
+)
+def test_press_key_sends_bare_event_on_momentum(info):
+    # Momentum's `input send` adds press/release itself; wrapping again would
+    # make apps see every press twice.
+    b = FakeBridge(device_info=info)
+    ui.press_key(b, "ok")
+    ui.press_key(b, "down", press_type="long")
+    assert b.calls == ["input send ok short", "input send down long"]
+    assert b.info_calls == 1
+
+
+@pytest.mark.parametrize(
+    "info", ["firmware_origin_fork: Unleashed", "firmware_origin_fork: Official", ""]
+)
+def test_press_key_wraps_on_other_firmware(info):
+    b = FakeBridge(device_info=info)
+    ui.press_key(b, "ok")
+    assert b.calls == ["input send ok press", "input send ok short", "input send ok release"]
+
+
+def test_firmware_check_runs_once_per_bridge():
+    first, second = FakeBridge(), FakeBridge(device_info="firmware_origin_fork: Momentum")
+    ui.run_sequence(first, "ok,down,long:ok", step_delay_s=0)
+    ui.press_key(second, "ok")
+    assert first.info_calls == 1
+    assert second.calls == ["input send ok short"]
+
+
+def test_press_and_release_skip_firmware_check():
+    b = FakeBridge()
+    ui.press_key(b, "ok", press_type="press")
+    ui.press_key(b, "ok", press_type="release")
+    assert b.info_calls == 0
 
 
 def test_press_key_rejects_bad_type():

@@ -18,15 +18,17 @@ Short and long presses are sent as ``press`` + ``short``/``long`` +
 ``release``, the order real buttons produce. Stock and Unleashed firmware
 publish exactly the one event named on the command line, and the GUI's view
 dispatcher drops a ``short`` or ``long`` that no ``press`` preceded, so a bare
-``input send ok short`` does nothing there. Momentum adds the press and
-release itself; the extra pair is harmless because the dispatcher ignores a
-press or release that does not change the key's state.
+``input send ok short`` does nothing there. Momentum's ``input send`` already
+adds the press and release, and its dispatcher passes every press and release
+to the app, so on Momentum we send the bare event to avoid double presses.
 """
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Literal, Protocol
+from weakref import WeakKeyDictionary
 
 
 class CliSender(Protocol):
@@ -76,9 +78,31 @@ def normalize_key(key: str) -> str:
 # -- single-key helpers ----------------------------------------------------
 
 
+# Per bridge, so a reconnect (which makes a new bridge) checks the firmware again.
+_SENDS_OWN_PRESS: WeakKeyDictionary[CliSender, bool] = WeakKeyDictionary()
+
+_ORIGIN_RE = re.compile(r"^\s*(?:firmware_)?origin(?:_fork)?\s*:\s*(\S+)", re.I | re.M)
+
+
+def _firmware_sends_own_press(bridge: CliSender) -> bool:
+    """Whether ``input send <key> short`` already wraps itself in press and
+    release, which Momentum does. Reads ``device_info`` once per bridge."""
+    cached = _SENDS_OWN_PRESS.get(bridge)
+    if cached is None:
+        info = bridge.send("device_info")
+        m = _ORIGIN_RE.search(info)
+        if m:
+            cached = m.group(1).lower().startswith("momentum")
+        else:
+            cached = re.search(r"\bmntm-", info) is not None
+        _SENDS_OWN_PRESS[bridge] = cached
+    return cached
+
+
 def _send_input(bridge: CliSender, key: str, press_type: str) -> str:
-    """Send one input event, wrapping short/long in press and release."""
-    if press_type not in {"short", "long"}:
+    """Send one input event, wrapping short/long in press and release unless
+    the firmware does that itself."""
+    if press_type not in {"short", "long"} or _firmware_sends_own_press(bridge):
         return bridge.send(f"input send {key} {press_type}")
     bridge.send(f"input send {key} press")
     out = bridge.send(f"input send {key} {press_type}")
