@@ -167,4 +167,9 @@ Registry with the tag's version.
 Thanks to the upstream project and the USB/UI/IR work documented in the
 [landscape comparison](docs/landscape.md). MIT; see [LICENSE](LICENSE).
 
+## Contributors
+
+- [@jamiew](https://github.com/jamiew): maintainer
+- [@Giscardo1](https://github.com/Giscardo1): `flipper_screenshot` and press/release key input
+
 <!-- mcp-name: io.github.jamiew/flipper-mcp -->
