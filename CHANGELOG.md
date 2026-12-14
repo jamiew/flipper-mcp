@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2026-12-14 — 0.8.0
 
 - New `flipper_screenshot` tool returns what the Flipper's screen shows, as a
   PNG, as block-character text, or both (`output="png" | "text" | "both"`).

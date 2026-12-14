@@ -7,13 +7,13 @@
     "url": "https://github.com/jamiew/flipper-mcp",
     "source": "github"
   },
-  "version": "0.7.3",
+  "version": "0.8.0",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "flipper-mcp-jamiew",
-      "version": "0.7.3",
+      "version": "0.8.0",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
