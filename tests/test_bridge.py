@@ -22,6 +22,19 @@ def test_clean_preserves_body_without_cmd():
     assert FlipperBridge._clean(raw) == "line one\nline two"
 
 
+def test_handshake_accepts_prompt_followed_by_bell(monkeypatch):
+    port = FakeSerial()
+    monkeypatch.setattr(bridge_module.serial, "Serial", lambda *args, **kwargs: port)
+    port.on_write = lambda payload: port.incoming.put(b"\r\n>: \r\n>: \x07")
+
+    bridge = FlipperBridge(port="fake")
+    try:
+        assert bridge.alive
+        assert port.writes == [b"\r\n"]
+    finally:
+        bridge.close()
+
+
 def test_clean_only_strips_matching_echo():
     # first line is not the command, so it must survive
     raw = b"actual output\r\n>: "
