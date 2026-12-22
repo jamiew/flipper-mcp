@@ -171,5 +171,6 @@ Thanks to the upstream project and the USB/UI/IR work documented in the
 
 - [@jamiew](https://github.com/jamiew): maintainer
 - [@Giscardo1](https://github.com/Giscardo1): `flipper_screenshot` and press/release key input
+- [@jay23606](https://github.com/jay23606): fixed the handshake when the prompt ends with a bell character
 
 <!-- mcp-name: io.github.jamiew/flipper-mcp -->
