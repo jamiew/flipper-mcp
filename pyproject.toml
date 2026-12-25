@@ -1,7 +1,7 @@
 [project]
 # flipper-mcp on PyPI is left for the upstream project this repo forks.
 name = "flipper-mcp-jamiew"
-version = "0.8.0"
+version = "0.8.1"
 description = "MCP server for driving a Flipper Zero over USB-CDC serial, with a bundled RF/IR protocol registry."
 readme = "README.md"
 license = "MIT"

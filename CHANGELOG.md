@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25 — 0.8.1
+
+- Connecting no longer times out when the Flipper sends a bell character after
+  its prompt.
+
 ## 2026-12-14 — 0.8.0
 
 - New `flipper_screenshot` tool returns what the Flipper's screen shows, as a
